@@ -126,7 +126,7 @@
     {
       id: 3,
       name: 'Grand Pyramid',
-      subtitle: '12 cans stacked high — aim for the base!',
+      subtitle: '12 cans stacked high \u2014 aim for the base!',
       balls: 4,
       targetScore: 700,
       starThresholds: [700, 1100, 1450],
@@ -318,7 +318,7 @@
     {
       id: 13,
       name: 'Domino Cascade',
-      subtitle: 'Only 3 balls — trigger a chain reaction!',
+      subtitle: 'Only 3 balls \u2014 trigger a chain reaction!',
       balls: 3,
       targetScore: 700,
       starThresholds: [700, 1050, 1400],

@@ -278,11 +278,11 @@
 
         let starsHtml = '';
         for (let s = 1; s <= 3; s++) {
-          starsHtml += `<span class="${s <= stars ? 'earned' : ''}">★</span>`;
+          starsHtml += `<span class="${s <= stars ? 'earned' : ''}">\u2605</span>`;
         }
 
         tile.innerHTML = `
-          <div class="level-num">${isLocked ? '🔒' : lvl.id}</div>
+          <div class="level-num">${isLocked ? '\u{1f512}' : lvl.id}</div>
           <div class="level-name">${lvl.name}</div>
           <div class="level-stars">${starsHtml}</div>
           <div class="level-best">${best > 0 ? best.toLocaleString() : `Goal ${lvl.targetScore}`}</div>
@@ -326,10 +326,10 @@
 
       const soundActive = s.sfx || s.music;
       if (this.menuSoundLabel) {
-        this.menuSoundLabel.textContent = soundActive ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
+        this.menuSoundLabel.textContent = soundActive ? '\u{1f50a} SOUND: ON' : '\u{1f507} SOUND: OFF';
       }
       if (this.btnHudSound) {
-        this.btnHudSound.innerHTML = soundActive ? '<span>🔊</span>' : '<span>🔇</span>';
+        this.btnHudSound.innerHTML = soundActive ? '<span>\u{1f50a}</span>' : '<span>\u{1f507}</span>';
       }
     },
 
@@ -339,7 +339,7 @@
       this.completeAccuracy.textContent = `+${accuracyBonus.toLocaleString()}`;
       this.completeScore.textContent = totalScore.toLocaleString();
       this.completeBest.textContent = bestScore.toLocaleString();
-      this.btnNextLevel.textContent = hasNext ? 'NEXT LEVEL ▶' : 'ALL LEVELS CLEARED! ▦';
+      this.btnNextLevel.textContent = hasNext ? 'NEXT LEVEL \u25b6' : 'ALL LEVELS CLEARED! \u25a6';
 
       const starEls = this.completeStars.querySelectorAll('.big-star');
       starEls.forEach((el) => el.classList.remove('earned'));

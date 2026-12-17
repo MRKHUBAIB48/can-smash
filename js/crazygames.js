@@ -29,6 +29,20 @@
         }
         this.available = true;
         this.loadingStart();
+
+        // Sync CrazyGames muteAudio setting if supported by SDK v3
+        if (sdk.game?.settings?.muteAudio) {
+          CanSmash.Audio?.setSfxEnabled?.(false);
+          CanSmash.Audio?.setMusicEnabled?.(false);
+        }
+        sdk.game?.addSettingsChangeListener?.((newSettings) => {
+          if (typeof newSettings?.muteAudio === 'boolean') {
+            const unmuted = !newSettings.muteAudio;
+            CanSmash.Audio?.setSfxEnabled?.(unmuted);
+            CanSmash.Audio?.setMusicEnabled?.(unmuted);
+            CanSmash.UI?.syncSettingsUI?.();
+          }
+        });
       } catch (err) {
         this.available = false;
         console.warn('[CrazyGames] SDK init fallback:', err);
